@@ -1,0 +1,111 @@
+html {
+           scroll-behavior: auto; /* Let the JS library handle it */
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0D1117; /* GitHub dark background */
+            color: #C9D1D9; /* GitHub dark text */
+            overflow-x: hidden; /* Prevent horizontal scroll from animations */
+            cursor: none; /* Hide default cursor */
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Syne', sans-serif;
+            color: #F0F6FC; /* Lighter text for headings */
+        }
+        .smooth-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        /* Custom underline animation */
+        .link-underline {
+            position: relative;
+            text-decoration: none;
+        }
+        .link-underline::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            transform: scaleX(0);
+            height: 1px;
+            bottom: -4px;
+            left: 0;
+            background-color: #58A6FF; /* Electric blue accent */
+            transform-origin: bottom right;
+            transition: transform 0.3s ease-out;
+        }
+        .link-underline:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+        /* Custom accent color */
+        .accent-color {
+            color: #58A6FF;
+        }
+        .bg-accent-color {
+            background-color: #58A6FF;
+        }
+        .border-accent-color {
+            border-color: #58A6FF;
+        }
+        /* Ensure AOS animations don't cause horizontal overflow */
+        [data-aos] {
+            pointer-events: none;
+        }
+        .aos-animate {
+            pointer-events: auto;
+        }
+        /* Timeline specific styles */
+        .timeline-item-left::before, .timeline-item-right::before {
+            content: '';
+            position: absolute;
+            top: 24px;
+            width: 12px;
+            height: 12px;
+            background-color: #0D1117;
+            border: 2px solid #58A6FF;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        .timeline-item-left::before { left: -6px; }
+        .timeline-item-right::before { right: -6px; }
+        
+        /* Typing effect cursor */
+        .typed-cursor {
+            color: #58A6FF;
+            font-weight: 300;
+        }
+        /* Custom Cursor */
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #58A6FF;
+        }
+        .cursor-outline {
+            width: 30px;
+            height: 30px;
+            border: 2px solid #58A6FF;
+        }
+        .cursor-dot, .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+            transition: all 0.1s ease-out;
+        }
+        /* Glassmorphism effect */
+        .glass-card {
+            background: rgba(22, 27, 34, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(48, 54, 61, 0.5);
+        }
+        /* Background Gradient Glow */
+        .glow-bg {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background-image: radial-gradient(circle, rgba(88, 166, 255, 0.1), transparent 70%);
+            pointer-events: none;
+        }
